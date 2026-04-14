@@ -51,7 +51,7 @@ For the fastest development and deployment experience, the Docker compose files 
 - For development purposes, you want to build the image from source:
 
     ```shell
-    git clone https://github.com/cybertec-postgresql/pgwatch.git && cd pgwatch
+    git clone https://github.com/boliniak/pgwatch.git && cd pgwatch
 
     docker compose -f ./docker/docker-compose.yml build
 
