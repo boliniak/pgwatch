@@ -41,7 +41,7 @@ For the fastest development and deployment experience, the Docker compose files 
 - The usual production setup should involve:
 
     ```shell
-    git clone https://github.com/cybertec-postgresql/pgwatch.git && cd pgwatch
+    git clone https://github.com/boliniak/pgwatch.git && cd pgwatch
 
     git checkout v5.0.0 # or any other version you want to use
 
