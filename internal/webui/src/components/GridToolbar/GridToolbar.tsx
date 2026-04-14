@@ -1,5 +1,5 @@
 import AddIcon from "@mui/icons-material/Add";
-import { Button } from '@mui/material';
+import { Box, Button } from "@mui/material";
 import { GridToolbarColumnsButton, GridToolbarContainer, GridToolbarFilterButton } from "@mui/x-data-grid";
 
 type Props = {
@@ -12,10 +12,29 @@ export const GridToolbar = (props: Props) => {
 
   return (
     <GridToolbarContainer>
-      <GridToolbarColumnsButton slotProps={{ button: { size: "small" } }} />
-      <GridToolbarFilterButton slotProps={{ button: { size: "small" } }} />
-      <Button startIcon={<AddIcon />} onClick={onNewClick}>New</Button>
-      {children}
+      <Box
+        sx={{
+          width: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          px: 1,
+          py: 1,
+          gap: 1,
+          flexWrap: "wrap",
+        }}
+      >
+        <Box sx={{ display: "flex", gap: 1 }}>
+          <GridToolbarColumnsButton slotProps={{ button: { size: "small", variant: "outlined" } }} />
+          <GridToolbarFilterButton slotProps={{ button: { size: "small", variant: "outlined" } }} />
+        </Box>
+        <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+          {children}
+          <Button startIcon={<AddIcon />} variant="contained" onClick={onNewClick}>
+            New
+          </Button>
+        </Box>
+      </Box>
     </GridToolbarContainer>
   );
 };

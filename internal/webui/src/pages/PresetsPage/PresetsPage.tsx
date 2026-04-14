@@ -6,7 +6,17 @@ export const PresetsPage = () => {
 
   return (
     <div className={classes.root}>
-      <PresetsGrid />
+      <div className={classes.page}>
+        <div className={classes.header}>
+          <div>
+            <p className={classes.title}>Presets</p>
+            <p className={classes.subtitle}>Create reusable metric presets for consistent monitoring profiles.</p>
+          </div>
+        </div>
+        <div className={classes.contentCard}>
+          <PresetsGrid />
+        </div>
+      </div>
     </div>
   );
 };

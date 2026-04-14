@@ -1,5 +1,5 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import { Button, FormControl, FormHelperText, InputLabel, OutlinedInput, Typography } from "@mui/material";
+import { Box, Button, FormControl, FormHelperText, InputLabel, OutlinedInput, Typography } from "@mui/material";
 import { PasswordInput } from "components/PasswordInput/PasswordInput";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
@@ -13,7 +13,11 @@ export const LoginForm = () => {
   const { classes: loginFormClasses, cx } = useLoginFormStyles();
   const { classes: formClasses } = useFormStyles();
 
-  const { register, handleSubmit, formState: { errors } } = useForm<LoginFormValues>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormValues>({
     resolver: yupResolver(loginFormValuesValidationSchema),
   });
 
@@ -31,7 +35,13 @@ export const LoginForm = () => {
 
   return (
     <>
-      <Typography variant="h3">Login</Typography>
+      <Box className={loginFormClasses.logoWrap}>
+        <img src="/logo-tiento.svg" alt="Tiento logo" width={30} height={30} />
+        <Box>
+          <Typography variant="h5" fontWeight={700}>pgwatch</Typography>
+          <Typography variant="body2" color="text.secondary">Tiento dashboard access</Typography>
+        </Box>
+      </Box>
       <form onSubmit={handleSubmit(onSubmit)} className={loginFormClasses.form}>
         <FormControl
           className={cx(formClasses.formControlInput, formClasses.widthDefault)}
@@ -39,11 +49,7 @@ export const LoginForm = () => {
           variant="outlined"
         >
           <InputLabel htmlFor="user">User</InputLabel>
-          <OutlinedInput
-            {...register("user")}
-            id="user"
-            label="User"
-          />
+          <OutlinedInput {...register("user")} id="user" label="User" />
           <FormHelperText>{getError("user")}</FormHelperText>
         </FormControl>
         <FormControl
@@ -52,17 +58,10 @@ export const LoginForm = () => {
           variant="outlined"
         >
           <InputLabel htmlFor="password">Password</InputLabel>
-          <PasswordInput
-            {...register("password")}
-            id="password"
-            label="Password"
-          />
+          <PasswordInput {...register("password")} id="password" label="Password" />
           <FormHelperText>{getError("password")}</FormHelperText>
         </FormControl>
-        <Button
-          type="submit"
-          variant="contained"
-        >
+        <Button type="submit" variant="contained" size="large">
           Login
         </Button>
       </form>

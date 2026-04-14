@@ -3,63 +3,58 @@ import { Error } from "components/Error/Error";
 import { Loading } from "components/Loading/Loading";
 import { SourceFormDialog } from "containers/SourceFormDialog/SourceFormDialog";
 import { SourceFormProvider } from "contexts/SourceForm/SourceForm.provider";
-import { useGridState } from 'hooks/useGridState';
-import { usePageStyles } from "styles/page";
+import { useGridState } from "hooks/useGridState";
 import { useSources } from "queries/Source";
+import { modernDataGridSx } from "styles/page";
 import { useSourcesGridColumns } from "./SourcesGrid.consts";
 import { SourcesGridToolbar } from "./components/SourcesGridToolbar";
 
 export const SourcesGrid = () => {
-  const { classes } = usePageStyles();
-
   const { data, isLoading, isError, error } = useSources();
 
   const columns = useSourcesGridColumns();
-  const { 
-    columnVisibility, 
-    columnsWithSizing, 
-    onColumnVisibilityChange, 
-    onColumnWidthChange
-  } = useGridState('SOURCES_GRID', columns, {
+  const {
+    columnVisibility,
+    columnsWithSizing,
+    onColumnVisibilityChange,
+    onColumnWidthChange,
+  } = useGridState("SOURCES_GRID", columns, {
     Kind: false,
     IncludePattern: false,
     ExcludePattern: false,
     PresetMetrics: false,
     PresetMetricsStandby: false,
     CustomTags: false,
-    HostConfig: false
+    HostConfig: false,
   });
 
   if (isLoading) {
-    return (
-      <Loading />
-    );
+    return <Loading />;
   }
 
   if (isError) {
     const err = error as Error;
-    return (
-      <Error message={err.message} />
-    );
+    return <Error message={err.message} />;
   }
 
   return (
-    <div className={classes.page}>
+    <>
       <SourceFormProvider>
         <DataGrid
           getRowId={(row) => row.Name}
           columns={columnsWithSizing}
           rows={data ?? []}
-          pageSizeOptions={[]}
-          slots={{ 
-            toolbar: () => <SourcesGridToolbar />
+          pageSizeOptions={[25, 50, 100]}
+          slots={{
+            toolbar: () => <SourcesGridToolbar />,
           }}
           columnVisibilityModel={columnVisibility}
           onColumnVisibilityModelChange={onColumnVisibilityChange}
           onColumnWidthChange={onColumnWidthChange}
+          sx={modernDataGridSx}
         />
         <SourceFormDialog />
       </SourceFormProvider>
-    </div>
+    </>
   );
 };

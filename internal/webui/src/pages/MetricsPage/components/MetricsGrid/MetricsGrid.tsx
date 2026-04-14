@@ -4,9 +4,9 @@ import { Error } from "components/Error/Error";
 import { Loading } from "components/Loading/Loading";
 import { MetricFormDialog } from "containers/MetricFormDialog/MetricFormDialog";
 import { MetricFormProvider } from "contexts/MetricForm/MetricForm.provider";
-import { useGridState } from 'hooks/useGridState';
-import { usePageStyles } from "styles/page";
+import { useGridState } from "hooks/useGridState";
 import { useMetrics } from "queries/Metric";
+import { modernDataGridSx } from "styles/page";
 import { useMetricsGridColumns } from "./MetricsGrid.consts";
 import { MetricGridRow } from "./MetricsGrid.types";
 import { MetricsGridToolbar } from "./components/MetricsGridToolbar/MetricsGridToolbar";
@@ -14,15 +14,13 @@ import { MetricsGridToolbar } from "./components/MetricsGridToolbar/MetricsGridT
 export const MetricsGrid = () => {
   const { data, isLoading, isError, error } = useMetrics();
 
-  const { classes } = usePageStyles();
-
   const columns = useMetricsGridColumns();
-  const { 
-    columnVisibility, 
-    columnsWithSizing, 
-    onColumnVisibilityChange, 
-    onColumnWidthChange
-  } = useGridState('METRICS_GRID', columns);
+  const {
+    columnVisibility,
+    columnsWithSizing,
+    onColumnVisibilityChange,
+    onColumnWidthChange,
+  } = useGridState("METRICS_GRID", columns);
 
   const rows: MetricGridRow[] | [] = useMemo(() => {
     if (data) {
@@ -38,40 +36,37 @@ export const MetricsGrid = () => {
   }, [data]);
 
   if (isLoading) {
-    return (
-      <Loading />
-    );
-  };
+    return <Loading />;
+  }
 
   if (isError) {
     const err = error as Error;
-    return (
-      <Error message={err.message} />
-    );
-  };
+    return <Error message={err.message} />;
+  }
 
   return (
-    <div className={classes.page}>
+    <>
       <MetricFormProvider>
         <DataGrid
           getRowId={(row) => row.Key}
           columns={columnsWithSizing}
           rows={rows}
-          pageSizeOptions={[]}
-          slots={{ 
-            toolbar: () => <MetricsGridToolbar />
+          pageSizeOptions={[25, 50, 100]}
+          slots={{
+            toolbar: () => <MetricsGridToolbar />,
           }}
           columnVisibilityModel={columnVisibility}
           onColumnVisibilityModelChange={onColumnVisibilityChange}
           onColumnWidthChange={onColumnWidthChange}
           initialState={{
             sorting: {
-              sortModel: [{ field: 'Key', sort: 'asc' }],
+              sortModel: [{ field: "Key", sort: "asc" }],
             },
           }}
+          sx={modernDataGridSx}
         />
         <MetricFormDialog />
       </MetricFormProvider>
-    </div >
+    </>
   );
 };

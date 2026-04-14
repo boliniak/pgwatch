@@ -1216,7 +1216,7 @@
       }
     },
     {
-      "content": "<h2>Brought to you by</h2><div style=\"padding: 25px;\"><a href=\"https://www.cybertec-postgresql.com/en/\"><img src=\"https://www.cybertec-postgresql.com/wp-content/uploads/2025/02/cybertec-logo-white-blue.svg\" alt=\"Cybertec – The PostgreSQL Database Company\"></a></div>",
+      "content": "<h2>Powered by Tiento</h2><div style=\"padding: 25px;\"><a href=\"https://www.postgresql.org/\"><img src=\"https://www.postgresql.org/media/img/about/press/elephant.png\" alt=\"Tiento\"></a></div>",
       "editable": true,
       "error": false,
       "gridPos": {
